@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataformas Digitales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .logo {
+            width: 30px;
+            height: 30px;
+            margin-right: 8px;
+        }
+        .card {
+            background-color: white;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        #popup {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            z-index: 1000;
+        }
+        #popup.show {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div id="popup">💥 Ups! nuestra base de datos explotó, no puedes ver esto en este momento...</div>
+
+    <div class="container py-5">
+        <header class="text-center mb-4">
+            <img src="{{ url_for('static', filename='images/tabla.png') }}" alt="Icono tabla" width="100">
+            <h1 class="text-primary fw-bold">Plataformas Digitales</h1>
+            <p class="text-secondary">Visualización de datos de las principales plataformas digitales</p>
+        </header>
+
+        <!-- Filtros -->
+        <div class="card mb-4">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label for="pais" class="form-label">Filtrar por país:</label>
+                    <select class="form-select" name="pais" id="pais">
+                        {% for p in paises %}
+                            <option value="{{ p }}" {% if pais_filtro == p %}selected{% endif %}>{{ p }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="ordenar" class="form-label">Ordenar por:</label>
+                    <select class="form-select" name="ordenar" id="ordenar">
+                        <option value="nombre" {% if ordenar_por == 'nombre' %}selected{% endif %}>Nombre</option>
+                        <option value="usuarios" {% if ordenar_por == 'usuarios' %}selected{% endif %}>Usuarios</option>
+                        <option value="fundado" {% if ordenar_por == 'fundado' %}selected{% endif %}>Año Fundación</option>
+                        <option value="pais" {% if ordenar_por == 'pais' %}selected{% endif %}>País</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="direccion" class="form-label">Dirección:</label>
+                    <select class="form-select" name="direccion" id="direccion">
+                        <option value="asc" {% if direccion == 'asc' %}selected{% endif %}>Ascendente</option>
+                        <option value="desc" {% if direccion == 'desc' %}selected{% endif %}>Descendente</option>
+                    </select>
+                </div>
+
+                <div class="col-md-1 d-grid">
+                    <button class="btn btn-primary" type="submit">Aplicar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabla -->
+        <table class="table table-striped table-hover shadow">
+            <thead class="table-dark text-center align-middle">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Usuarios</th>
+                    <th>Año Fundación</th>
+                    <th>País</th>
+                    <th>Detalles</th>
+                </tr>
+            </thead>
+            <tbody class="align-middle">
+                {% for p in plataformas %}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="{{ url_for('static', filename='images/' + p.nombre.lower() + '.png') }}" alt="{{ p.nombre }}" class="logo">
+                            <span>{{ p.nombre }}</span>
+                        </div>
+                    </td>
+                    <td>{{ p.usuarios }}</td>
+                    <td>{{ p.fundado }}</td>
+                    <td>{{ p.pais }}</td>
+                    <td class="text-center">
+                        <button class="btn btn-outline-primary btn-sm" onclick="mostrarPopup()">
+                            <i class="bi bi-info-circle"></i>
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <footer class="text-center mt-5 text-muted">
+            <small>Emilia Arredondo 2025</small>
+        </footer>
+    </div>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <script>
+        function mostrarPopup() {
+            const popup = document.getElementById("popup");
+            popup.classList.add("show");
+
+            setTimeout(() => {
+                popup.classList.remove("show");
+            }, 3000);
+        }
+    </script>
+  
+</body>
+</html>
